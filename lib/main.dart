@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'mapa.dart';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -150,7 +151,7 @@ class _RaizState extends State<Raiz> {
     return Scaffold(
       body: IndexedStack(index: aba, children: const [
         Inicio(),
-        _EmBreve('Mapa'),
+        MapaPage(arenaNome: arenaNome),
         TorcidaPage(arenaId: arenaId),
         _EmBreve('Ajuda'),
       ]),
