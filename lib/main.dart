@@ -10,6 +10,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'firebase_options.dart'; // gerado por: flutterfire configure
+import 'torcida.dart';
 
 // ----- Configuração (troque pelos dados reais da arena) -----
 const arenaId = 'arena_demo'; // todos os aparelhos da mesma arena usam o mesmo valor
@@ -97,7 +98,7 @@ class TorcidaSeguraApp extends StatelessWidget {
           colorSchemeSeed: roxo,
           scaffoldBackgroundColor: fundo,
         ),
-        home: const Inicio(),
+        home: const Raiz(),
       );
 }
 
@@ -134,6 +135,48 @@ Future<void> enviarSos() async {
   await batch.commit().timeout(const Duration(seconds: 8));
 }
 
+/// Estrutura com a barra de navegação inferior.
+class Raiz extends StatefulWidget {
+  const Raiz({super.key});
+  @override
+  State<Raiz> createState() => _RaizState();
+}
+
+class _RaizState extends State<Raiz> {
+  int aba = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: IndexedStack(index: aba, children: const [
+        Inicio(),
+        _EmBreve('Mapa'),
+        TorcidaPage(arenaId: arenaId),
+        _EmBreve('Ajuda'),
+      ]),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: aba,
+        onDestinationSelected: (i) => setState(() => aba = i),
+        backgroundColor: Colors.white,
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Início'),
+          NavigationDestination(icon: Icon(Icons.place_outlined), label: 'Mapa'),
+          NavigationDestination(icon: Icon(Icons.person_outline), label: 'Torcida'),
+          NavigationDestination(icon: Icon(Icons.shield_outlined), label: 'Ajuda'),
+        ],
+      ),
+    );
+  }
+}
+
+class _EmBreve extends StatelessWidget {
+  final String nome;
+  const _EmBreve(this.nome);
+  @override
+  Widget build(BuildContext context) =>
+      Center(child: Text('$nome chega nas próximas etapas.'));
+}
+
 class Inicio extends StatefulWidget {
   const Inicio({super.key});
   @override
@@ -141,8 +184,6 @@ class Inicio extends StatefulWidget {
 }
 
 class _InicioState extends State<Inicio> {
-  int aba = 0;
-
   void aviso(String t) => ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(t)));
@@ -214,19 +255,6 @@ class _InicioState extends State<Inicio> {
             ),
           ],
         ),
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: aba,
-        onDestinationSelected: (i) => setState(() => aba = i),
-        backgroundColor: Colors.white,
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Início'),
-          NavigationDestination(icon: Icon(Icons.place_outlined), label: 'Mapa'),
-          NavigationDestination(
-              icon: Icon(Icons.person_outline), label: 'Torcida'),
-          NavigationDestination(
-              icon: Icon(Icons.shield_outlined), label: 'Ajuda'),
-        ],
       ),
     );
   }
