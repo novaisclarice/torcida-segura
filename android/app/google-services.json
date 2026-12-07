@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "705520980722",
+    "project_id": "torcida-segura",
+    "storage_bucket": "torcida-segura.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:705520980722:android:b6f20bc36843bf010e766b",
+        "android_client_info": {
+          "package_name": "com.example.torcida_segura"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBBApudJp6sr0Kx30MLRgmMIGcvJcpP2MA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
